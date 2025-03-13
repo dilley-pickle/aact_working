@@ -4,32 +4,33 @@ default: &default
   min_messages: warning
   pool: <%= [Integer(ENV.fetch("MAX_THREADS", 50)), Integer(ENV.fetch("DB_POOL", 50))].max %>
   timeout: 5000
-  #  Make sure you've created a database account for the AACT_DB_SUPER_USERNAME (default: aact) with permission to create databases.
-  #  Also, add an entry for this user in the .pgpass file in the root directory of the user who run the rails apps so the app knows its password.
-  username: <%= ENV.fetch("AACT_DB_SUPER_USERNAME", 'aact') %>
+  
+  #Make sure you've created a database account for the AACT_DB_SUPER_USERNAME (default: aact) with permission to create databases.
+  #Also, add an entry for this user in the .pgpass file in the root directory of the user who run the rails apps so the app knows its password.
+  
+  username: <%= ENV.fetch("AACT_DB_SUPER_USERNAME", 'your_db_username') %>
 
 development:
   primary:
     <<: *default
     host: localhost
     port: 5432
-    username: <%= ENV.fetch("AACT_USERNAME", 'aact') %>
-    password: <%= ENV.fetch("AACT_PASSWORD", '') %>
+    username: <%= ENV.fetch("AACT_USERNAME", 'your_db_username') %>
+    password: <%= ENV.fetch("AACT_PASSWORD", 'your_password') %>
     database: aact
-    # TODO: move admin db develoment to separate branch until it's ready
   admin:
     <<: *default
     host: localhost
     port: 5432
-    username: <%= ENV.fetch("AACT_USERNAME", 'aact') %>
-    password: <%= ENV.fetch("AACT_PASSWORD", '') %>
+    username: <%= ENV.fetch("AACT_USERNAME", 'your_db_username') %>
+    password: <%= ENV.fetch("AACT_PASSWORD", 'your_password') %>
     database: aact_admin
   public:
     <<: *default
     host: localhost
     port: 5432
-    username: <%= ENV.fetch("AACT_USERNAME", 'aact') %>
-    password: <%= ENV.fetch("AACT_PASSWORD", '') %>
+    username: <%= ENV.fetch("AACT_USERNAME", 'your_db_username') %>
+    password: <%= ENV.fetch("AACT_PASSWORD", 'your_password') %>
     database: aact_public
 
   # TODO: remove staging db related code from dev branch - not using

@@ -9,7 +9,7 @@ If you need a copy of the database, but don't want to bother installing & runnin
 Below you'll find an image that illustrates the different AACT databases and schemas, while briefly describing their purposes.
 ![Visualization of the database arrangment for AACT(backend) and AACT-Admin(frontend)](public/aact_architecture.png "AACT Database Visualization")   
 
-## Requireqments
+## Requirements
 
 - Install zip  
     - For mac `brew install zip`
@@ -29,10 +29,10 @@ Common for Core and Admin apps setting up problems/issues:
 1. Ubuntu versions 22.04 and newer have no built-in openssl 1.1.1 and it causes problems with the installation of ruby versions older than 3.02 (information actual 6/20/2023).
 2. Keep in mind that these 2 apps will interact with each other, the purpose of the Core app is for populating DB only. AACT-admin uses the same db as AACT-core. Do not try to "rails s" AACT-core.
 3. In those 2 lines in the environment variables file: 
-`export AACT_CORE_DATABASE_URL=postgres://username:passw@localhost:5432/aact`
-`export AACT_CORE_TEST_DATABASE_URL=postgres://username:passw@localhost:5432/aact_test` 
+`export AACT_CORE_DATABASE_URL=postgres://username:password@localhost:5432/aact`
+`export AACT_CORE_TEST_DATABASE_URL=postgres://username:password@localhost:5432/aact_test` 
 username - your Postgresql DB username 
-passw - your postgres DB password
+password - your postgres DB password
 
 ## Getting Started
 
@@ -127,7 +127,7 @@ export DIGITALOCEAN_BUCKET=aact-dev
     Example: `export PATH=$PATH:/Library/PostgreSQL/13/bin`  
     https://wikimatze.de/installing-postgresql-gem-under-ubuntu-and-mac/  
 
-9. In the database.yml file, which is in config folder, lines 1-32 should look like:
+9. In the database.yml file, which is in config folder, lines 1-33 should look like:
 
 ```
 default: &default
@@ -137,9 +137,9 @@ default: &default
   pool: <%= [Integer(ENV.fetch("MAX_THREADS", 50)), Integer(ENV.fetch("DB_POOL", 50))].max %>
   timeout: 5000
   
-  //  Make sure you've created a database account for the AACT_DB_SUPER_USERNAME (default: aact) with permission to create databases.//
+  #Make sure you've created a database account for the AACT_DB_SUPER_USERNAME (default: aact) with permission to create databases.
  
-  // Also, add an entry for this user in the .pgpass file in the root directory of the user who run the rails apps so the app knows its password.//
+  #Also, add an entry for this user in the .pgpass file in the root directory of the user who run the rails apps so the app knows its password.
   
   username: <%= ENV.fetch("AACT_DB_SUPER_USERNAME", 'your_db_username') %>
 
@@ -185,11 +185,12 @@ development:
 The seed files are out of date so **DO NOT** call `db:seed`. Instead use the custom rake tasks.
 These are your options: 
 * `bin/rake db:restore_from_file[<path_to_file>,<database_name>]`   
-  For this option go to https://aact.ctti-clinicaltrials.org/snapshots and download a copy of the database. Unzip the snapshot folder.  
-  The file path will likely look like: `~/Downloads/<unzipped_snapshot_folder>/postgres_data.dmp`  
-  Example: `~/Downloads/20210906_clinical_trials/postgres_data.dmp`.  
-  Give this task the path to the postgres_data.dmp file and it will use it to populate the database.  
-  Example: `bin/rake "db:restore_from_file[~/Downloads/20210906_clinical_trials/postgres_data.dmp,aact]"`  
+  For this option go to https://aact.ctti-clinicaltrials.org/snapshots and download a copy of the database. Unzip the snapshot folder and rename it to match the date of the snapshot it contains in a YYYYMMDD format.
+  Example: `~/Downloads/20250313_clinical_trials_ctgov/postgres.dmp`.  
+  The file path will likely look like: `~/Downloads/<unzipped_snapshot_folder>/postgres.dmp`  
+  Example: `~/Downloads/20250313_clinical_trials_ctgov/postgres.dmp`.  
+  Give this task the path to the postgres.dmp file and it will use it to populate the database.  
+  Example: `bin/rake "db:restore_from_file[~/Downloads/20250313_clinical_trials_ctgov/postgres.dmp,aact]"`  
 * `bin/rake db:restore_from_url[<url>,<database_name>]`  
   For this option go to https://aact.ctti-clinicaltrials.org/snapshots and copy the link for one of the database copies. Give this task the url you copied and it will download the file, unzip it, and use it to populate the database.  
     *Note: the rake tasks below take a very long time to run. You should not set full_featured to true if working locally.*  
