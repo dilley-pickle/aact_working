@@ -1,8 +1,8 @@
 # AACT
 
-AACT or Aggregated Analysis of ClinicalTrials.gov is an application for retrieving all of the public data from ClinicalTrials.gov (via their API) and make the information available in a relational database.  We do this to make this valuable body of information accessible to the public as a complete aggregated set of data.
+AACT or Aggregated Analysis of ClinicalTrials.gov is an application for retrieving all of the public data from ClinicalTrials.gov (via their API) and makes the information available in a relational database.  We do this to provide this valuable body of information accessible to the public as a complete aggregated set of data.
 
-If you need a copy of the database, but don't want to bother installing & running this app, copies of the database are available for download from the <a href='https://aact.ctti-clinicaltrials.org/downloads' target='_blank'>AACT website (Download page).</a> We use pg_dump to create a snapshot of the database after each nightly update, so a version is always available with the most current info from clinicaltrials.gov.  
+If you need a copy of the database, but don't want to install and run this app, copies of the database are available for download from the <a href='https://aact.ctti-clinicaltrials.org/downloads' target='_blank'>AACT website (Download page).</a> We use pg_dump to create a snapshot of the database after each nightly update, so a version is always available with the most current info from clinicaltrials.gov.  
 
 ### Database Explanation:  
 
